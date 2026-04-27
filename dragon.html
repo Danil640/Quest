@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Огненное дыхание</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Тег audio загружает звуковой файл. 
+     Атрибут loop заставляет музыку играть по кругу. 
+     Атрибут id нужен, чтобы мы могли обращаться к элементу из JavaScript -->
+<audio id="bgMusic" loop>
+  <source
+    src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+    type="audio/mpeg"
+  />
+</audio>
+ 
+<!-- Кнопка для управления звуком. По умолчанию звук считаем выключенным до действий пользователя -->
+<button id="muteBtn" class="mute-button">🔇 Звук выключен</button>
+ 
+<!-- Подключаем наш будущий файл с логикой JavaScript -->
+<script src="script.js"></script>
+
+    <div class="container">
+        <!-- Контейнер для шкалы здоровья -->
+<div
+  style="width: 100%; background-color: #555; border-radius: 10px; margin-bottom: 20px;"
+>
+  <!-- Сама "живая" полоска. id нужен для управления шириной из JS -->
+  <div
+    id="hpBar"
+    style="width: 100%; height: 20px; background-color: #32CD32; border-radius: 10px; transition: width 0.3s; text-align: center; color: white; font-size: 14px; font-weight: bold; line-height: 20px;"
+  >
+    100%
+  </div>
+</div>
+
+        <h1>Огненное дыхание</h1>
+        <!-- span с уникальным id нужен как "якорь" для вставки значения из JS -->
+<p style="color: #32CD32; font-weight: bold;">
+  Успешных прохождений: <span id="winCount">0</span>
+</p>
+        <p>Камень падает в пропасть с громким эхом. Дракон мгновенно открывает желтые глаза. Он делает глубокий вдох, и
+            пещеру озаряет пламя. Тебе чудом удается выбежать наружу, но путь в подземелье теперь завален камнями. Квест
+            провален.</p>
+        <div class="choices">
+         <p style="color: red; font-size: 24px; font-weight: bold; text-align: center;">
+  Осталось времени: <span id="timerText">5</span> сек!</p>
+
+            <a href="victory.html" class="choice">
+                <img src="https://img.freepik.com/premium-photo/fiery-dragon-breathing-fire-mythical-creature-illustration_1282444-207597.jpg?semt=ais_hybrid" alt="Начать заново">
+                <span>Победите дракона</span>
+            </a>
+        </div>
+    </div>
+    <script>
+  const timerText = document.getElementById("timerText");
+  let timeLeft = 5; // Время в секундах
+  const countdown = setInterval(() => {
+    timeLeft--; // Уменьшаем время на 1
+    timerText.innerText = timeLeft; // Показываем на экране
+ 
+    // Если время вышло
+    if (timeLeft <= 0) {
+      clearInterval(countdown); // Останавливаем работу таймера, чтобы не ушел в минус
+      alert("Время вышло! Дракон испепелил вас.");
+      takeDamage(100); // Смертельный урон из нашей прошлой механики!
+      // или просто window.location.href = 'trap.html';
+    }
+  }, 1000); // 1000 мс = 1 секунда
+</script>
+</body>
+</html>
